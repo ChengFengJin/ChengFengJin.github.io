@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人作品集 | Portfolio</title>
+  <!-- 引入 Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: '#38bdf8', // 科技蓝点缀色，可按需修改
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 极简自定义滚动条与微动画 */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- 顶部导航栏（磨砂玻璃效果） -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <a href="#" class="text-lg font-bold tracking-tight text-white">
+        <span class="text-sky-400">&lt;</span>YourName<span class="text-sky-400">/&gt;</span>
+      </a>
+      <nav class="hidden space-x-6 text-sm text-slate-300 sm:flex">
+        <a href="#about" class="transition hover:text-sky-400">关于我</a>
+        <a href="#projects" class="transition hover:text-sky-400">精选项目</a>
+        <a href="#gallery" class="transition hover:text-sky-400">视觉作品</a>
+        <a href="#contact" class="transition hover:text-sky-400">联系方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6">
+
+    <!-- 1. Hero 个人简介区 -->
+    <section id="about" class="flex flex-col items-start justify-between gap-8 py-20 md:flex-row md:items-center md:py-28">
+      <div class="max-w-2xl space-y-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">
+          <span class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
+          Open to 2027 Internships &amp; Collaborations
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          你好，我是 <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">你的名字</span>
+        </h1>
+        <p class="text-base leading-relaxed text-slate-400 sm:text-lg">
+          应用数学研究生 / 软件开发探索者。专注于 <strong class="text-slate-200">Python</strong>、<strong class="text-slate-200">C#</strong> 自动化工具开发与 <strong class="text-slate-200">AI 图像工作流</strong>，喜欢把数学思维与工程实践结合，做出实用、有趣的小工具与视觉作品。
+        </p>
+
+        <!-- 技术栈徽章 -->
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300">Python</span>
+          <span class="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300">C# / .NET</span>
+          <span class="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300">SQL</span>
+          <span class="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300">HTML / CSS / JS</span>
+          <span class="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300">ComfyUI / AI Workflow</span>
+          <span class="rounded-md border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-300">LaTeX</span>
+        </div>
+
+        <!-- 按钮组 -->
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#projects" class="rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
+            浏览精选项目
+          </a>
+          <a href="https://github.com/你的用户名" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">
+            GitHub 主页 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 头像（把 src 换成你的 assets/avatar.jpg 即可） -->
+      <div class="shrink-0">
+        <div class="relative h-40 w-40 overflow-hidden rounded-2xl border-2 border-slate-700/80 bg-slate-900 shadow-2xl shadow-sky-500/10 sm:h-48 sm:w-48">
+          <img
+            src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=400&fit=crop"
+            alt="个人头像"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 精选项目卡片区（带标签筛选） -->
+    <section id="projects" class="border-t border-slate-800/80 py-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="text-2xl font-bold text-white">精选项目</h2>
+          <p class="mt-1 text-sm text-slate-400">部分工具、Web 应用与开源练习项目</p>
+        </div>
+        <!-- 筛选按钮 -->
+        <div id="filter-buttons" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn active rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-medium text-slate-950 transition">全部</button>
+          <button data-filter="csharp" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-500">C#</button>
+          <button data-filter="python" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-500">Python</button>
+          <button data-filter="ai" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-500">AI / Workflow</button>
+        </div>
+      </div>
+
+      <!-- 项目网格 -->
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+        <!-- 项目卡片 1：C# 工具 -->
+        <article data-category="csharp" class="project-card group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-sky-500/50 hover:bg-slate-900">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded bg-indigo-500/15 px-2.5 py-0.5 text-xs font-medium text-indigo-300">C#</span>
+              <a href="https://github.com/你的用户名/仓库名" target="_blank" class="text-xs text-slate-400 transition group-hover:text-sky-400">源码 ↗</a>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">Git 自动推送小工具</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              基于 C# 编写的本地文件监控与自动推送工具，一键完成 add / commit / push，简化个人笔记与项目同步流程。
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
+            <span>#Automation</span>
+            <span>#Git</span>
+          </div>
+        </article>
+
+        <!-- 项目卡片 2：Python 博客 -->
+        <article data-category="python" class="project-card group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-sky-500/50 hover:bg-slate-900">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">Python</span>
+              <a href="https://github.com/你的用户名/仓库名" target="_blank" class="text-xs text-slate-400 transition group-hover:text-sky-400">源码 ↗</a>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">个人动态博客系统</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              使用 Python 搭建的轻量化个人博客网站，支持文章发布、分类检索与基础后台管理，用于记录学习笔记。
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
+            <span>#Web</span>
+            <span>#SQL</span>
+          </div>
+        </article>
+
+        <!-- 项目卡片 3：AI / ComfyUI -->
+        <article data-category="ai" class="project-card group flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-6 transition hover:-translate-y-1 hover:border-sky-500/50 hover:bg-slate-900">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-300">AI / Workflow</span>
+              <a href="#gallery" class="text-xs text-slate-400 transition group-hover:text-sky-400">查看效果 ↓</a>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-white">本地生图与资产工作流</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-400">
+              基于 ComfyUI 搭建的本地化文生图/图生图管线，用于快速生成软件图标、UI 元素与独立游戏美术概念图。
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-500">
+            <span>#ComfyUI</span>
+            <span>#LoRA</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. 视觉作品区（点击图片放大灯箱预览） -->
+    <section id="gallery" class="border-t border-slate-800/80 py-16">
+      <div class="mb-8">
+        <h2 class="text-2xl font-bold text-white">视觉作品与截图</h2>
+        <p class="mt-1 text-sm text-slate-400">点击任意图片可放大预览细节（按 ESC 或点击空白处关闭）</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+        <!-- 示例图片 1：把 src 换成你的 assets/xxx.png -->
+        <figure class="group relative cursor-zoom-in overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+          <img
+            src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&fit=crop"
+            alt="UI 与抽象视觉概念图"
+            class="lightbox-trigger h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+          />
+          <figcaption class="border-t border-slate-800 px-4 py-2.5 text-xs text-slate-400">
+            UI 与抽象视觉概念图
+          </figcaption>
+        </figure>
+
+        <!-- 示例图片 2 -->
+        <figure class="group relative cursor-zoom-in overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+          <img
+            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&fit=crop"
+            alt="开发环境与代码工具截图"
+            class="lightbox-trigger h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+          />
+          <figcaption class="border-t border-slate-800 px-4 py-2.5 text-xs text-slate-400">
+            开发环境与代码工具截图
+          </figcaption>
+        </figure>
+
+        <!-- 示例图片 3 -->
+        <figure class="group relative cursor-zoom-in overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+          <img
+            src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?w=800&fit=crop"
+            alt="AI 工作流生成作品示例"
+            class="lightbox-trigger h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+          />
+          <figcaption class="border-t border-slate-800 px-4 py-2.5 text-xs text-slate-400">
+            AI 工作流生成作品示例
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. 底部联系方式 -->
+    <footer id="contact" class="border-t border-slate-800/80 py-12 text-center">
+      <h2 class="text-xl font-semibold text-white">保持联系</h2>
+      <p class="mt-2 text-sm text-slate-400">欢迎交流技术、开源项目或实习机会</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm">
+        <a href="mailto:your-email@example.com" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-slate-200 transition hover:border-sky-500 hover:text-sky-400">
+          发送邮件
+        </a>
+        <a href="https://github.com/你的用户名" target="_blank" class="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-slate-200 transition hover:border-sky-500 hover:text-sky-400">
+          GitHub
+        </a>
+      </div>
+      <p class="mt-10 text-xs text-slate-600">
+        © 2026 YourName. Built with HTML, Tailwind CSS &amp; GitHub Pages.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- 图片灯箱弹窗（Lightbox） -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <button id="lightbox-close" aria-label="关闭预览" class="absolute right-6 top-6 rounded-full bg-slate-800/80 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-slate-700">
+      ✕ 关闭
+    </button>
+    <div class="fade-in flex max-h-[90vh] max-w-4xl flex-col items-center">
+      <img id="lightbox-img" src="" alt="大图预览" class="max-h-[82vh] max-w-full rounded-lg border border-slate-700 shadow-2xl" />
+      <p id="lightbox-caption" class="mt-3 text-sm text-slate-300"></p>
+    </div>
+  </div>
+
+  <!-- 少量原生 JS：项目筛选 + 图片灯箱 -->
+  <script>
+    // 1. 项目标签筛选逻辑
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        // 切换按钮激活样式
+        filterButtons.forEach((b) => {
+          b.className = 'filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-500';
+        });
+        btn.className = 'filter-btn active rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-medium text-slate-950 transition';
+
+        // 显隐对应卡片
+        projectCards.forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 2. 图片灯箱弹窗逻辑
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const triggers = document.querySelectorAll('.lightbox-trigger');
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = alt || '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden'; // 禁止背景滚动
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    triggers.forEach((img) => {
+      img.addEventListener('click', () => openLightbox(img.src, img.alt));
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    // 点击空白背景处关闭
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    // 按 ESC 键关闭
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
